@@ -1,0 +1,5 @@
+server/.venv/
+server/cache/
+__pycache__/
+*.pyc
+*.wav

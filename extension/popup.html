@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>YouTube Dubbing VI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <div class="logo" aria-hidden="true">VI</div>
+    <div class="head-text">
+      <h1>YouTube Dubbing VI</h1>
+      <p>Đọc phụ đề tiếng Việt bằng VieNeu-TTS</p>
+    </div>
+  </header>
+
+  <button id="toggle" class="toggle" type="button" aria-pressed="false">
+    <span class="toggle-knob" aria-hidden="true"></span>
+    <span class="toggle-label">Bật lồng tiếng</span>
+  </button>
+
+  <section class="card">
+    <h2>Giọng đọc</h2>
+    <div class="voice-row">
+      <select id="voice" disabled>
+        <option>Đang tải danh sách giọng…</option>
+      </select>
+      <button id="preview" class="icon-btn" type="button" title="Nghe thử giọng này" disabled>
+        <span class="play-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div id="voiceMeta" class="chips"></div>
+  </section>
+
+  <section class="card">
+    <h2>Tốc độ</h2>
+    <label class="slider">
+      <span class="slider-head"><span>Tốc độ đọc</span><output id="baseRateOut"></output></span>
+      <input id="baseRate" type="range">
+      <span class="hint">Tốc độ bình thường của giọng đọc.</span>
+    </label>
+    <label class="slider">
+      <span class="slider-head"><span>Tốc độ tối đa khi đuổi theo</span><output id="maxRateOut"></output></span>
+      <input id="maxRate" type="range">
+      <span class="hint">Câu dài hoặc bị trễ được đọc nhanh hơn, tối đa tới mức này. Một câu quá dài có thể tạm vượt thêm 0.3x (không quá 1.8x) thay vì bị bỏ.</span>
+    </label>
+  </section>
+
+  <details class="card advanced">
+    <summary>Nâng cao</summary>
+    <label class="field">
+      <span>Chuẩn bị trước (giây)</span>
+      <input id="lookahead" type="number" inputmode="numeric">
+      <small class="hint">Tạo sẵn giọng đọc cho các câu sẽ xuất hiện trong bấy nhiêu giây tới, để tới lúc là có ngay để đọc. Số lớn hơn thì tua đi xa ít bị hụt câu hơn, nhưng server làm việc nhiều hơn.</small>
+    </label>
+    <label class="field">
+      <span>Địa chỉ server</span>
+      <input id="server" type="text" spellcheck="false">
+    </label>
+  </details>
+
+  <section class="card status">
+    <h2>Trạng thái</h2>
+    <div class="row"><span id="serverDot" class="dot"></span><span class="key">Server</span><span id="serverText" class="val">Đang kiểm tra…</span></div>
+    <div class="row"><span id="subsDot" class="dot"></span><span class="key">Phụ đề</span><span id="subsText" class="val">Đang kiểm tra…</span></div>
+    <div class="row"><span id="bufDot" class="dot"></span><span class="key">Chuẩn bị</span><span id="bufText" class="val">–</span></div>
+    <div class="row"><span id="playDot" class="dot"></span><span class="key">Đã đọc</span><span id="playText" class="val">–</span></div>
+    <div id="errorRow" class="row error" hidden><span class="dot err"></span><span class="key">Lỗi</span><span id="errorText" class="val"></span></div>
+  </section>
+
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
